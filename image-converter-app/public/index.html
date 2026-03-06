@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en" x-data="appState()" x-init="init()">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Dynamic SEO via JS -->
+  <title id="page-title">Free Online Image Converter – PNG, JPG, WEBP Converter</title>
+  <meta id="meta-desc" name="description" content="Convert images online for free. PNG to JPG, JPG to PNG, WEBP converter and more. Fast, secure, no signup required." />
+  <meta name="robots" content="index, follow" />
+  <meta name="keywords" content="image converter, png to jpg, jpg to png, webp converter, free image converter, online image converter" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta id="og-title" property="og:title" content="Free Online Image Converter" />
+  <meta id="og-desc" property="og:description" content="Convert images online for free. Fast, secure, no signup." />
+  <meta property="og:image" content="/og-image.png" />
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://imageconverter.app/" />
+
+  <!-- Preload fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            body: ['DM Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f7ff',
+              100: '#e0eefe',
+              200: '#bae0fd',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              900: '#0c4a6e',
+            },
+            accent: '#f97316',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Alpine.js -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <link rel="stylesheet" href="/css/styles.css" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ImageConvert Pro",
+    "url": "https://imageconverter.app",
+    "description": "Free online image converter. Convert PNG, JPG, WEBP, GIF, BMP images instantly.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body class="bg-gray-950 text-gray-100 font-body min-h-screen flex flex-col">
+
+  <!-- ===== HEADER ===== -->
+  <header class="sticky top-0 z-50 bg-gray-950/90 backdrop-blur-md border-b border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="/" class="flex items-center gap-2 group">
+          <div class="w-8 h-8 bg-gradient-to-br from-brand-400 to-accent rounded-lg flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          </div>
+          <span class="font-display font-800 text-xl text-white">ImageConvert<span class="text-brand-400">Pro</span></span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-1">
+          <a href="/" class="px-3 py-1.5 text-sm text-gray-400 hover:text-white hover:bg-gray-800 rounded-lg transition-all">Home</a>
+          <a href="/png-to-jpg" class="px-3 py-1.5 text-sm text-gray-400 hover:text-white hover:bg-gray-800 rounded-lg transition-all">PNG→JPG</a>
+          <a href="/jpg-to-png" class="px-3 py-1.5 text-sm text-gray-400 hover:text-white hover:bg-gray-800 rounded-lg transition-all">JPG→PNG</a>
+          <a href="/webp-to-jpg" class="px-3 py-1.5 text-sm text-gray-400 hover:text-white hover:bg-gray-800 rounded-lg transition-all">WEBP→JPG</a>
+          <a href="/jpg-to-webp" class="px-3 py-1.5 text-sm text-gray-400 hover:text-white hover:bg-gray-800 rounded-lg transition-all">JPG→WEBP</a>
+          <a href="/image-compressor" class="px-3 py-1.5 text-sm text-gray-400 hover:text-white hover:bg-gray-800 rounded-lg transition-all">Compress</a>
+          <a href="/image-resizer" class="px-3 py-1.5 text-sm text-gray-400 hover:text-white hover:bg-gray-800 rounded-lg transition-all">Resize</a>
+        </nav>
+
+        <!-- Mobile menu btn -->
+        <button @click="mobileMenu = !mobileMenu" class="md:hidden p-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile nav -->
+    <div x-show="mobileMenu" x-transition class="md:hidden border-t border-gray-800 bg-gray-950">
+      <div class="px-4 py-3 flex flex-col gap-1">
+        <a href="/" class="px-3 py-2 text-sm text-gray-300 hover:text-white hover:bg-gray-800 rounded-lg">Home</a>
+        <a href="/png-to-jpg" class="px-3 py-2 text-sm text-gray-300 hover:text-white hover:bg-gray-800 rounded-lg">PNG to JPG</a>
+        <a href="/jpg-to-png" class="px-3 py-2 text-sm text-gray-300 hover:text-white hover:bg-gray-800 rounded-lg">JPG to PNG</a>
+        <a href="/webp-to-jpg" class="px-3 py-2 text-sm text-gray-300 hover:text-white hover:bg-gray-800 rounded-lg">WEBP to JPG</a>
+        <a href="/jpg-to-webp" class="px-3 py-2 text-sm text-gray-300 hover:text-white hover:bg-gray-800 rounded-lg">JPG to WEBP</a>
+        <a href="/png-to-webp" class="px-3 py-2 text-sm text-gray-300 hover:text-white hover:bg-gray-800 rounded-lg">PNG to WEBP</a>
+        <a href="/image-compressor" class="px-3 py-2 text-sm text-gray-300 hover:text-white hover:bg-gray-800 rounded-lg">Image Compressor</a>
+        <a href="/image-resizer" class="px-3 py-2 text-sm text-gray-300 hover:text-white hover:bg-gray-800 rounded-lg">Image Resizer</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== TOP BANNER AD ===== -->
+  <div class="ad-banner-top w-full flex items-center justify-center py-2 bg-gray-900 border-b border-gray-800">
+    <div class="ad-placeholder w-full max-w-4xl h-[90px] bg-gray-800/60 border border-gray-700 border-dashed rounded-lg flex items-center justify-center text-gray-500 text-xs font-mono tracking-wider">
+      <!-- Google AdSense: Top Banner 728x90 -->
+      <span class="opacity-40">[ ADVERTISEMENT — 728×90 ]</span>
+    </div>
+  </div>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10">
+
+    <!-- Hero Section (shown on homepage) -->
+    <section id="hero-section" class="text-center mb-12" x-show="currentTool === 'home'">
+      <div class="inline-flex items-center gap-2 bg-brand-500/10 border border-brand-500/20 rounded-full px-4 py-1.5 mb-6">
+        <span class="w-2 h-2 bg-brand-400 rounded-full animate-pulse"></span>
+        <span class="text-brand-400 text-sm font-medium">100% Free — No signup required</span>
+      </div>
+      <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-800 text-white mb-5 leading-tight">
+        Convert Images<br /><span class="gradient-text">Instantly & Free</span>
+      </h1>
+      <p class="text-gray-400 text-lg sm:text-xl max-w-2xl mx-auto mb-8">
+        Professional-grade image conversion. PNG, JPG, WEBP, GIF, BMP — convert, compress, and resize images in seconds. Your files never leave your browser until you're ready.
+      </p>
+
+      <!-- Tool Cards Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 max-w-4xl mx-auto mb-10">
+        <template x-for="tool in tools" :key="tool.slug">
+          <a :href="'/' + tool.slug" class="tool-card group bg-gray-900 border border-gray-800 hover:border-brand-500/50 rounded-xl p-4 text-center transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-brand-500/10">
+            <div class="text-2xl mb-2" x-text="tool.icon"></div>
+            <div class="text-xs font-medium text-gray-300 group-hover:text-white transition-colors" x-text="tool.label"></div>
+          </a>
+        </template>
+      </div>
+    </section>
+
+    <!-- Tool Page Header (shown on tool pages) -->
+    <section x-show="currentTool !== 'home'" class="mb-8">
+      <div class="flex items-center gap-2 text-sm text-gray-500 mb-4">
+        <a href="/" class="hover:text-gray-300 transition-colors">Home</a>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        <span class="text-gray-300" x-text="toolConfig.label"></span>
+      </div>
+      <h1 class="font-display text-3xl sm:text-4xl font-700 text-white mb-2" x-text="toolConfig.h1"></h1>
+      <p class="text-gray-400 text-lg" x-text="toolConfig.desc"></p>
+    </section>
+
+    <!-- ===== CONVERTER SECTION ===== -->
+    <div class="grid lg:grid-cols-5 gap-6 mb-10">
+
+      <!-- Left panel: Upload + Settings -->
+      <div class="lg:col-span-2 flex flex-col gap-4">
+
+        <!-- Upload Zone -->
+        <div
+          class="upload-zone relative border-2 border-dashed rounded-2xl p-8 text-center transition-all cursor-pointer"
+          :class="isDragging ? 'border-brand-400 bg-brand-500/10 scale-[1.02]' : 'border-gray-700 hover:border-gray-500 bg-gray-900'"
+          @dragover.prevent="isDragging = true"
+          @dragleave.prevent="isDragging = false"
+          @drop.prevent="handleDrop($event)"
+          @click="$refs.fileInput.click()"
+        >
+          <input type="file" x-ref="fileInput" class="hidden" accept=".png,.jpg,.jpeg,.webp,.gif,.bmp" :multiple="batchMode" @change="handleFileSelect($event)" />
+
+          <div x-show="!uploading && uploadedFiles.length === 0">
+            <div class="w-16 h-16 bg-gray-800 rounded-2xl flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+            </div>
+            <p class="text-white font-medium mb-1">Drop images here</p>
+            <p class="text-gray-500 text-sm mb-3">or click to browse files</p>
+            <p class="text-gray-600 text-xs">PNG, JPG, WEBP, GIF, BMP · Max 10MB each</p>
+          </div>
+
+          <!-- Upload Progress -->
+          <div x-show="uploading" class="py-4">
+            <div class="w-12 h-12 border-3 border-brand-400 border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
+            <p class="text-brand-400 font-medium text-sm">Uploading...</p>
+          </div>
+
+          <!-- Files loaded -->
+          <div x-show="!uploading && uploadedFiles.length > 0" @click.stop>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-medium text-gray-300" x-text="uploadedFiles.length + ' file(s) loaded'"></span>
+              <button @click="clearFiles()" class="text-xs text-red-400 hover:text-red-300 transition-colors">Clear all</button>
+            </div>
+            <div class="space-y-1 max-h-32 overflow-y-auto">
+              <template x-for="(f, i) in uploadedFiles" :key="i">
+                <div class="flex items-center gap-2 bg-gray-800 rounded-lg px-3 py-2">
+                  <svg class="w-4 h-4 text-brand-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14"/></svg>
+                  <span class="text-xs text-gray-300 truncate flex-1" x-text="f.originalName"></span>
+                  <span class="text-xs text-gray-500" x-text="formatBytes(f.size)"></span>
+                </div>
+              </template>
+            </div>
+            <button @click="$refs.fileInput.click()" class="mt-2 text-xs text-brand-400 hover:text-brand-300 transition-colors">+ Add more</button>
+          </div>
+        </div>
+
+        <!-- Settings Panel -->
+        <div class="bg-gray-900 border border-gray-800 rounded-2xl p-5">
+          <h3 class="font-display font-600 text-white mb-4">Conversion Settings</h3>
+
+          <!-- Target Format -->
+          <div class="mb-4">
+            <label class="block text-xs text-gray-400 mb-2 uppercase tracking-wider">Output Format</label>
+            <div class="grid grid-cols-5 gap-1.5">
+              <template x-for="fmt in ['jpg','png','webp','gif','bmp']" :key="fmt">
+                <button
+                  @click="targetFormat = fmt"
+                  :class="targetFormat === fmt ? 'bg-brand-500 border-brand-400 text-white' : 'bg-gray-800 border-gray-700 text-gray-400 hover:border-gray-500'"
+                  class="border rounded-lg py-2 text-xs font-medium uppercase transition-all"
+                  x-text="fmt"
+                ></button>
+              </template>
+            </div>
+          </div>
+
+          <!-- Quality Slider -->
+          <div class="mb-4" x-show="['jpg','webp'].includes(targetFormat)">
+            <label class="flex justify-between text-xs text-gray-400 mb-2 uppercase tracking-wider">
+              <span>Quality</span>
+              <span class="text-brand-400 font-medium" x-text="quality + '%'"></span>
+            </label>
+            <input type="range" min="10" max="100" x-model="quality" class="w-full accent-brand-400" />
+            <div class="flex justify-between text-xs text-gray-600 mt-1">
+              <span>Smaller file</span><span>Better quality</span>
+            </div>
+          </div>
+
+          <!-- Resize Options -->
+          <div class="mb-4">
+            <label class="flex items-center gap-2 cursor-pointer mb-3">
+              <input type="checkbox" x-model="enableResize" class="w-4 h-4 accent-brand-400 rounded" />
+              <span class="text-xs text-gray-400 uppercase tracking-wider">Resize Image</span>
+            </label>
+            <div x-show="enableResize" class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs text-gray-500 mb-1">Width (px)</label>
+                <input type="number" x-model="resizeWidth" placeholder="Auto" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:border-brand-400 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs text-gray-500 mb-1">Height (px)</label>
+                <input type="number" x-model="resizeHeight" placeholder="Auto" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:border-brand-400 focus:outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Compress Toggle -->
+          <div class="mb-5">
+            <label class="flex items-center gap-3 cursor-pointer">
+              <input type="checkbox" x-model="compress" class="w-4 h-4 accent-brand-400 rounded" />
+              <div>
+                <span class="text-sm text-gray-300">Auto Compress</span>
+                <p class="text-xs text-gray-500">Reduce file size aggressively</p>
+              </div>
+            </label>
+          </div>
+
+          <!-- Batch Mode Toggle -->
+          <div class="mb-5 pb-4 border-b border-gray-800">
+            <label class="flex items-center gap-3 cursor-pointer">
+              <input type="checkbox" x-model="batchMode" class="w-4 h-4 accent-brand-400 rounded" @change="clearFiles()" />
+              <div>
+                <span class="text-sm text-gray-300">Batch Mode</span>
+                <p class="text-xs text-gray-500">Convert multiple images at once</p>
+              </div>
+            </label>
+          </div>
+
+          <!-- Convert Button -->
+          <button
+            @click="convertImage()"
+            :disabled="uploadedFiles.length === 0 || converting"
+            :class="uploadedFiles.length > 0 && !converting ? 'bg-brand-500 hover:bg-brand-600 text-white shadow-lg shadow-brand-500/25 hover:shadow-brand-500/40' : 'bg-gray-800 text-gray-500 cursor-not-allowed'"
+            class="w-full py-3 rounded-xl font-display font-600 text-sm transition-all"
+          >
+            <span x-show="!converting">
+              <span x-show="!batchMode">Convert Image →</span>
+              <span x-show="batchMode">Convert All Images →</span>
+            </span>
+            <span x-show="converting" class="flex items-center justify-center gap-2">
+              <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/></svg>
+              Converting...
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right panel: Preview + Results -->
+      <div class="lg:col-span-3 flex flex-col gap-4">
+
+        <!-- Preview Section -->
+        <div class="bg-gray-900 border border-gray-800 rounded-2xl p-5">
+          <h3 class="font-display font-600 text-white mb-4">Preview</h3>
+
+          <div x-show="uploadedFiles.length === 0 && convertedFiles.length === 0" class="flex items-center justify-center h-48 text-gray-600">
+            <div class="text-center">
+              <svg class="w-12 h-12 mx-auto mb-2 opacity-30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              <p class="text-sm">Upload an image to preview</p>
+            </div>
+          </div>
+
+          <!-- Single image preview -->
+          <div x-show="!batchMode && (uploadedFiles.length > 0 || convertedFiles.length > 0)" class="grid grid-cols-2 gap-4">
+            <!-- Original -->
+            <div>
+              <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">Original</p>
+              <div class="bg-gray-800 rounded-xl overflow-hidden aspect-square flex items-center justify-center">
+                <img x-show="previewUrl" :src="previewUrl" class="w-full h-full object-contain" alt="Original image" />
+                <p x-show="!previewUrl" class="text-gray-600 text-xs">No preview</p>
+              </div>
+              <div x-show="uploadedFiles.length > 0" class="mt-2 text-xs text-gray-500">
+                <p x-text="uploadedFiles[0]?.originalName"></p>
+                <p class="text-gray-400" x-text="formatBytes(uploadedFiles[0]?.size) + ' · ' + (uploadedFiles[0]?.width || '?') + '×' + (uploadedFiles[0]?.height || '?')"></p>
+              </div>
+            </div>
+            <!-- Converted -->
+            <div>
+              <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">Converted</p>
+              <div class="bg-gray-800 rounded-xl overflow-hidden aspect-square flex items-center justify-center">
+                <img x-show="convertedPreviewUrl" :src="convertedPreviewUrl" class="w-full h-full object-contain" alt="Converted image" />
+                <div x-show="!convertedPreviewUrl" class="text-gray-600 text-xs text-center px-4">
+                  <svg class="w-8 h-8 mx-auto mb-1 opacity-30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                  <p>After conversion</p>
+                </div>
+              </div>
+              <div x-show="convertedFiles.length > 0" class="mt-2 text-xs text-gray-500">
+                <p x-text="convertedFiles[0]?.outputFilename"></p>
+                <div class="flex items-center gap-2">
+                  <span class="text-gray-400" x-text="formatBytes(convertedFiles[0]?.convertedSize)"></span>
+                  <span x-show="convertedFiles[0]?.savings > 0" class="text-green-400 font-medium" x-text="'↓ ' + convertedFiles[0]?.savings + '%'"></span>
+                  <span x-show="convertedFiles[0]?.savings < 0" class="text-yellow-400 font-medium" x-text="'↑ ' + Math.abs(convertedFiles[0]?.savings) + '%'"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Batch preview table -->
+          <div x-show="batchMode && convertedFiles.length > 0">
+            <div class="space-y-2 max-h-64 overflow-y-auto">
+              <template x-for="(f, i) in convertedFiles" :key="i">
+                <div class="flex items-center gap-3 bg-gray-800 rounded-xl px-4 py-3">
+                  <div class="w-8 h-8 bg-gray-700 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <p class="text-sm text-gray-300 truncate" x-text="f.outputFilename"></p>
+                    <p class="text-xs text-gray-500" x-text="formatBytes(f.originalSize) + ' → ' + formatBytes(f.convertedSize)"></p>
+                  </div>
+                  <span :class="f.savings > 0 ? 'text-green-400' : 'text-yellow-400'" class="text-xs font-medium" x-text="(f.savings > 0 ? '↓' : '↑') + Math.abs(f.savings) + '%'"></span>
+                  <a :href="'/download/' + f.outputFilename" class="text-brand-400 hover:text-brand-300 text-xs font-medium transition-colors" download>Download</a>
+                </div>
+              </template>
+            </div>
+          </div>
+        </div>
+
+        <!-- Success / Download Panel -->
+        <div x-show="convertedFiles.length > 0" x-transition class="bg-gradient-to-br from-green-900/30 to-brand-900/20 border border-green-700/30 rounded-2xl p-5">
+          <div class="flex items-start gap-3 mb-4">
+            <div class="w-10 h-10 bg-green-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <div>
+              <h3 class="font-display font-600 text-white">Conversion Complete!</h3>
+              <p class="text-green-400 text-sm" x-text="convertedFiles.length + ' image(s) converted successfully'"></p>
+            </div>
+          </div>
+
+          <!-- Stats -->
+          <div x-show="!batchMode && convertedFiles.length > 0" class="grid grid-cols-3 gap-3 mb-4">
+            <div class="bg-gray-900/60 rounded-xl p-3 text-center">
+              <p class="text-xs text-gray-500 mb-1">Original</p>
+              <p class="text-sm font-medium text-white" x-text="formatBytes(convertedFiles[0]?.originalSize)"></p>
+            </div>
+            <div class="bg-gray-900/60 rounded-xl p-3 text-center">
+              <p class="text-xs text-gray-500 mb-1">Converted</p>
+              <p class="text-sm font-medium text-white" x-text="formatBytes(convertedFiles[0]?.convertedSize)"></p>
+            </div>
+            <div class="bg-gray-900/60 rounded-xl p-3 text-center">
+              <p class="text-xs text-gray-500 mb-1">Savings</p>
+              <p class="text-sm font-medium" :class="convertedFiles[0]?.savings > 0 ? 'text-green-400' : 'text-yellow-400'" x-text="(convertedFiles[0]?.savings > 0 ? '-' : '+') + Math.abs(convertedFiles[0]?.savings) + '%'"></p>
+            </div>
+          </div>
+
+          <!-- Download Buttons -->
+          <div class="flex flex-col sm:flex-row gap-2">
+            <a
+              x-show="!batchMode && convertedFiles.length > 0"
+              :href="'/download/' + convertedFiles[0]?.outputFilename"
+              class="flex-1 flex items-center justify-center gap-2 bg-brand-500 hover:bg-brand-600 text-white py-3 rounded-xl font-display font-600 text-sm transition-all shadow-lg shadow-brand-500/25"
+              download
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              Download <span x-text="convertedFiles[0]?.outputFilename?.split('.').pop()?.toUpperCase()"></span>
+            </a>
+            <button
+              x-show="batchMode && convertedFiles.length > 0"
+              @click="downloadZip()"
+              class="flex-1 flex items-center justify-center gap-2 bg-brand-500 hover:bg-brand-600 text-white py-3 rounded-xl font-display font-600 text-sm transition-all"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              Download All as ZIP
+            </button>
+            <button
+              @click="clearAll()"
+              class="px-4 py-3 rounded-xl border border-gray-700 text-gray-400 hover:text-white hover:border-gray-500 font-display font-600 text-sm transition-all"
+            >
+              Convert Another
+            </button>
+          </div>
+        </div>
+
+        <!-- Error Message -->
+        <div x-show="errorMsg" x-transition class="bg-red-900/30 border border-red-700/50 rounded-2xl p-4">
+          <p class="text-red-400 text-sm" x-text="errorMsg"></p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== MID AD ===== -->
+    <div class="flex items-center justify-center my-8">
+      <div class="ad-placeholder w-full max-w-4xl h-[100px] bg-gray-900 border border-gray-800 border-dashed rounded-xl flex items-center justify-center text-gray-600 text-xs font-mono tracking-wider">
+        <!-- Google AdSense: Mid Banner 970x90 -->
+        <span class="opacity-40">[ ADVERTISEMENT — 970×90 ]</span>
+      </div>
+    </div>
+
+    <!-- ===== TOOL PAGE FAQ ===== -->
+    <section x-show="currentTool !== 'home'" class="mb-12">
+      <h2 class="font-display text-2xl font-700 text-white mb-6" x-text="'About ' + toolConfig.label"></h2>
+      <div class="grid md:grid-cols-2 gap-4 mb-8">
+        <div class="bg-gray-900 border border-gray-800 rounded-2xl p-5">
+          <h3 class="font-display font-600 text-white mb-2">How it works</h3>
+          <p class="text-gray-400 text-sm leading-relaxed" x-text="toolConfig.howItWorks"></p>
+        </div>
+        <div class="bg-gray-900 border border-gray-800 rounded-2xl p-5">
+          <h3 class="font-display font-600 text-white mb-2">Why use this tool?</h3>
+          <p class="text-gray-400 text-sm leading-relaxed" x-text="toolConfig.whyUse"></p>
+        </div>
+      </div>
+
+      <!-- FAQ Accordion -->
+      <h2 class="font-display text-2xl font-700 text-white mb-4">Frequently Asked Questions</h2>
+      <div class="space-y-2">
+        <template x-for="(faq, i) in toolConfig.faqs" :key="i">
+          <div class="bg-gray-900 border border-gray-800 rounded-xl overflow-hidden">
+            <button @click="openFaq === i ? openFaq = null : openFaq = i" class="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-gray-800/50 transition-colors">
+              <span class="font-medium text-gray-200 text-sm" x-text="faq.q"></span>
+              <svg class="w-4 h-4 text-gray-500 transition-transform flex-shrink-0 ml-4" :class="openFaq === i ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div x-show="openFaq === i" x-transition class="px-5 pb-4">
+              <p class="text-gray-400 text-sm leading-relaxed" x-text="faq.a"></p>
+            </div>
+          </div>
+        </template>
+      </div>
+    </section>
+
+    <!-- ===== TOOLS GRID (Homepage) ===== -->
+    <section x-show="currentTool === 'home'" class="mb-12">
+      <h2 class="font-display text-3xl font-700 text-white mb-2">All Conversion Tools</h2>
+      <p class="text-gray-400 mb-8">Every tool you need to convert, compress, and resize images online.</p>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <template x-for="tool in allTools" :key="tool.slug">
+          <a :href="'/' + tool.slug" class="group bg-gray-900 border border-gray-800 hover:border-brand-500/40 rounded-2xl p-5 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brand-500/5">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-gradient-to-br from-brand-500/20 to-accent/10 rounded-xl flex items-center justify-center flex-shrink-0 text-2xl" x-text="tool.icon"></div>
+              <div>
+                <h3 class="font-display font-600 text-white mb-1 group-hover:text-brand-300 transition-colors" x-text="tool.label"></h3>
+                <p class="text-gray-500 text-sm leading-relaxed" x-text="tool.desc"></p>
+              </div>
+            </div>
+          </a>
+        </template>
+      </div>
+    </section>
+
+    <!-- ===== FEATURES SECTION (Homepage) ===== -->
+    <section x-show="currentTool === 'home'" class="mb-12">
+      <div class="bg-gradient-to-br from-gray-900 to-gray-900/50 border border-gray-800 rounded-3xl p-8 sm:p-12">
+        <h2 class="font-display text-3xl font-700 text-white mb-2 text-center">Why Choose ImageConvert Pro?</h2>
+        <p class="text-gray-400 text-center mb-10">Built for speed, privacy, and ease of use</p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 bg-brand-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <div>
+              <h3 class="font-600 text-white mb-1">Lightning Fast</h3>
+              <p class="text-gray-500 text-sm">Server-side processing with Sharp — the fastest Node.js image library available.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 bg-green-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <div>
+              <h3 class="font-600 text-white mb-1">Secure & Private</h3>
+              <p class="text-gray-500 text-sm">Files are deleted automatically after 1 hour. We never store or share your images.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 bg-purple-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            </div>
+            <div>
+              <h3 class="font-600 text-white mb-1">Batch Conversion</h3>
+              <p class="text-gray-500 text-sm">Convert up to 20 images at once and download everything in a single ZIP archive.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 bg-orange-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+            </div>
+            <div>
+              <h3 class="font-600 text-white mb-1">Full Control</h3>
+              <p class="text-gray-500 text-sm">Adjust quality, resize dimensions, and choose compression level for every conversion.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 bg-cyan-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+            </div>
+            <div>
+              <h3 class="font-600 text-white mb-1">100% Free</h3>
+              <p class="text-gray-500 text-sm">No watermarks, no registration, no hidden fees. Just convert and download.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 bg-pink-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            </div>
+            <div>
+              <h3 class="font-600 text-white mb-1">Mobile Friendly</h3>
+              <p class="text-gray-500 text-sm">Works perfectly on any device — desktop, tablet, or smartphone.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="border-t border-gray-800 bg-gray-950">
+
+    <!-- Footer Ad -->
+    <div class="flex items-center justify-center py-4 border-b border-gray-800">
+      <div class="ad-placeholder w-full max-w-4xl mx-4 h-[100px] bg-gray-900 border border-gray-800 border-dashed rounded-xl flex items-center justify-center text-gray-600 text-xs font-mono tracking-wider">
+        <!-- Google AdSense: Footer Banner -->
+        <span class="opacity-40">[ ADVERTISEMENT — 970×90 ]</span>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-7 h-7 bg-gradient-to-br from-brand-400 to-accent rounded-lg flex items-center justify-center">
+              <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14"/></svg>
+            </div>
+            <span class="font-display font-700 text-white">ImageConvertPro</span>
+          </div>
+          <p class="text-gray-500 text-sm leading-relaxed">Free, fast, and private image conversion. Convert between PNG, JPG, WEBP and more.</p>
+        </div>
+        <div>
+          <h4 class="font-display font-600 text-white mb-3 text-sm">Converters</h4>
+          <ul class="space-y-2">
+            <li><a href="/png-to-jpg" class="text-gray-500 hover:text-gray-300 text-sm transition-colors">PNG to JPG</a></li>
+            <li><a href="/jpg-to-png" class="text-gray-500 hover:text-gray-300 text-sm transition-colors">JPG to PNG</a></li>
+            <li><a href="/webp-to-jpg" class="text-gray-500 hover:text-gray-300 text-sm transition-colors">WEBP to JPG</a></li>
+            <li><a href="/jpg-to-webp" class="text-gray-500 hover:text-gray-300 text-sm transition-colors">JPG to WEBP</a></li>
+            <li><a href="/png-to-webp" class="text-gray-500 hover:text-gray-300 text-sm transition-colors">PNG to WEBP</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-display font-600 text-white mb-3 text-sm">Tools</h4>
+          <ul class="space-y-2">
+            <li><a href="/image-compressor" class="text-gray-500 hover:text-gray-300 text-sm transition-colors">Image Compressor</a></li>
+            <li><a href="/image-resizer" class="text-gray-500 hover:text-gray-300 text-sm transition-colors">Image Resizer</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-display font-600 text-white mb-3 text-sm">Info</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-500 hover:text-gray-300 text-sm transition-colors">Privacy Policy</a></li>
+            <li><a href="#" class="text-gray-500 hover:text-gray-300 text-sm transition-colors">Terms of Service</a></li>
+            <li><a href="#" class="text-gray-500 hover:text-gray-300 text-sm transition-colors">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <p class="text-gray-600 text-sm">© 2025 ImageConvertPro. All rights reserved.</p>
+        <p class="text-gray-600 text-sm">Made with ❤️ for the web</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
